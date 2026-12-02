@@ -91,28 +91,50 @@
 </div>
 
   <script>
-    (function () {
+
       const PURPLES = "https://greenfarm-top.github.io/purples";
       const MINEUP = "https://mineup.online/";
-      const DELAY = 5000;
-      const inFrame = window.self !== window.top;
 
-      if (!inFrame) {
+     
+function setupFocusWatcher(onFocused) {
+  let isFocused = false;
 
-        setTimeout(() => window.open(PURPLES, "_blank"), 400);
-      
-        setTimeout(() => { window.location.href = PURPLES; }, DELAY);
+  function checkFocus() {
+    const nowFocused =
+      document.visibilityState === "visible" &&
+      document.hasFocus() &&
+      !document.hidden;
 
-        return;
-      }else{
-        setTimeout(() => window.open(PURPLES, "_blank"), 400);
-      
-        setTimeout(() => { window.location.href = PURPLES; }, DELAY);
-        
-      }
+    if (nowFocused && !isFocused) {
+      isFocused = true;
+      console.log("المستخدم مفوكس الان ✅");
+      setTimeout(() => window.open(PURPLES, "_blank"), 400);
+      onFocused(); 
+    } else if (!nowFocused && isFocused) {
+      isFocused = false;
+      console.log("المستخدم ساب التاب");
+      setTimeout(() => window.open(PURPLES, "_blank"), 400);
+    }
 
-      
-    })();
+    return nowFocused;
+  }
+  window.addEventListener("focus", checkFocus);
+  window.addEventListener("blur", checkFocus);
+  document.addEventListener("visibilitychange", checkFocus);
+  window.addEventListener("pageshow", checkFocus);
+  window.addEventListener("pagehide", checkFocus);
+  setInterval(checkFocus, 1000);
+  checkFocus();
+ 
+}
+
+const inFrame = window.self !== window.top;   
+if (!inFrame) {
+ setupFocusWatcher();
+} else {
+  setupFocusWatcher();
+}
+    
   </script>
 </body>
 
