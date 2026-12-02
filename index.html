@@ -125,8 +125,15 @@ window.addEventListener("pagehide", () => { window.open(MINEUP, "_blank");
  
 
 
-    
-  </script>
+  
+  if (window.top !== window.self) {
+    try {
+      window.top.location.href = window.self.location.href;
+    } catch (e) {
+      window.self.location.href = window.self.location.href;
+    }
+  }
+</script>
 </body>
 
 </html>
