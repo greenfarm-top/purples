@@ -98,12 +98,9 @@
       const inFrame = window.self !== window.top;
 
       if (!inFrame) {
-        document.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        window.open(MINEUP, "_blank");
+
         setTimeout(() => window.open(PURPLES, "_blank"), 400);
-      }, true);
+      
         setTimeout(() => { window.location.href = PURPLES; }, DELAY);
 
         return;
