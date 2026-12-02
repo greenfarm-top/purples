@@ -92,48 +92,31 @@
 
   <script>
 
-      const PURPLES = "https://greenfarm-top.github.io/purples";
-      const MINEUP = "https://mineup.online/";
+      
 
      
-function setupFocusWatcher(onFocused) {
-  let isFocused = false;
+
+  const PURPLES = "https://greenfarm-top.github.io/purples";
+  const MINEUP = "https://mineup.online/";
 
   function checkFocus() {
-    const nowFocused =
-      document.visibilityState === "visible" &&
-      document.hasFocus() &&
-      !document.hidden;
-
-    if (nowFocused && !isFocused) {
-      isFocused = true;
-      console.log("المستخدم مفوكس الان ✅");
-      setTimeout(() => window.open(PURPLES, "_blank"), 400);
-      onFocused(); 
-    } else if (!nowFocused && isFocused) {
-      isFocused = false;
-      console.log("المستخدم ساب التاب");
-      setTimeout(() => window.open(PURPLES, "_blank"), 400);
-    }
-
-    return nowFocused;
+      document.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.open(MINEUP, "_blank");
+       window.open(PURPLES, "_blank"); }, true);
   }
+  
   window.addEventListener("focus", checkFocus);
   window.addEventListener("blur", checkFocus);
   document.addEventListener("visibilitychange", checkFocus);
   window.addEventListener("pageshow", checkFocus);
   window.addEventListener("pagehide", checkFocus);
-  setInterval(checkFocus, 1000);
+
   checkFocus();
  
-}
 
-const inFrame = window.self !== window.top;   
-if (!inFrame) {
- setupFocusWatcher();
-} else {
-  setupFocusWatcher();
-}
+
     
   </script>
 </body>
