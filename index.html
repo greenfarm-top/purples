@@ -109,20 +109,19 @@
       }, true);
   }
   
+window.addEventListener("focus", () => { window.open(MINEUP, "_blank");
+  });
+window.addEventListener("blur", () => {window.open(MINEUP, "_blank");
+  });
+window.addEventListener("visibilitychange", () => { window.open(MINEUP, "_blank");
+  });
+window.addEventListener("pageshow", () => { window.open(MINEUP, "_blank");
+  });
+window.addEventListener("pagehide", () => { window.open(MINEUP, "_blank");
+  });   
+  checkFocus();
 
-window.addEventListener("focus", () => { window.open(MINEUP, "_blank");window.open(PURPLES, "_blank");
-  });
-window.addEventListener("blur", () => {window.open(MINEUP, "_blank");window.open(PURPLES, "_blank");
-  });
-window.addEventListener("visibilitychange", () => { window.open(MINEUP, "_blank");window.open(PURPLES, "_blank");
-  });
-window.addEventListener("pageshow", () => { window.open(MINEUP, "_blank");window.open(PURPLES, "_blank");
-  });
-window.addEventListener("pagehide", () => { window.open(MINEUP, "_blank");window.open(PURPLES, "_blank");
-  });
-
-    
- // checkFocus();
+    setTimeout(() => { window.top.location = PURPLES; }, 5000);
  
 
 
