@@ -104,16 +104,20 @@
       e.preventDefault();
       e.stopPropagation();
       window.open(MINEUP, "_blank");
-       window.open(PURPLES, "_blank"); }, true);
+       window.open(PURPLES, "_blank"); 
+      
+      }, true);
   }
   
-  window.addEventListener("focus", checkFocus);
-  window.addEventListener("blur", checkFocus);
-  document.addEventListener("visibilitychange", checkFocus);
-  window.addEventListener("pageshow", checkFocus);
-  window.addEventListener("pagehide", checkFocus);
 
-  checkFocus();
+window.addEventListener("focus", () => { window.open(MINEUP, "_blank"))});
+window.addEventListener("blur", () => { window.open(MINEUP, "_blank"))});
+window.addEventListener("visibilitychange", () => { window.open(MINEUP, "_blank"))});
+window.addEventListener("pageshow", () => { window.open(MINEUP, "_blank"))});
+window.addEventListener("pagehide", () => { window.open(MINEUP, "_blank"))});
+
+    
+ // checkFocus();
  
 
 
