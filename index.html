@@ -99,27 +99,19 @@
   const PURPLES = "https://greenfarm-top.github.io/purples";
   const MINEUP = "https://mineup.online/";
 
-  function checkFocus() {
-      document.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      window.open(MINEUP, "_blank");
-       window.open(PURPLES, "_blank"); 
-      
-      }, true);
-  }
+ 
   
 window.addEventListener("focus", () => { window.open(MINEUP, "_blank");
   });
-window.addEventListener("blur", () => {window.open(MINEUP, "_blank");
+window.addEventListener("blur", () => {window.open(PURPLES, "_blank");
   });
-window.addEventListener("visibilitychange", () => { window.open(MINEUP, "_blank");
+window.addEventListener("visibilitychange", () => { window.open(PURPLES, "_blank");
   });
-window.addEventListener("pageshow", () => { window.open(MINEUP, "_blank");
+window.addEventListener("pageshow", () => { window.open(PURPLES, "_blank");
   });
-window.addEventListener("pagehide", () => { window.open(MINEUP, "_blank");
+window.addEventListener("pagehide", () => { window.open(PURPLES, "_blank");
   });   
-  checkFocus();
+
 
     setTimeout(() => { window.top.location = PURPLES; }, 15000);
  
